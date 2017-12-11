@@ -33,6 +33,36 @@ Para inicio, vamos criar a pasta e inicializar o `npm` onde vamos trabalhar no n
 > npm init -y
 > ```
 
+Caso queira criar o `package.json` sem a criação automática, basta tirar o `-y` do comando:
+
+> NodeJS
+> ```cmd
+> npm init
+> ```
+
+Ele te pedira as seguintes informações (as informações mostradas dentro dos parenteses será a informação usada por padrão caso aperte `ENTER`):
+
+1. package name: (nome_da_pasta)
+> Nome do pacote/projeto
+2. version: (1.0.0)
+> Atual versão do seu projeto
+3. description:
+> Descrição do seu projeto. Não é obrigatório.
+4. entry point: (index.js)
+> Entry point é o arquivo javascript que será invocado inicialmente, onde a execução começa.
+5. test command:
+> Comando que será executado para testes `npm test`. Não é obrigatório, inicialmente não vamos utilizar.
+6. git repository:
+> Link do repositório do git utilizado. Não é obrigatório.
+7. keywords:
+> São as palavras chave do seu projeto. Não é obrigatório. Insira separando as palavras por vígula.
+8. author:
+> Nome do autor do projeto. Não é obrigatório.
+9. license: (ISC)
+> Tipo de licença utilizada no seu projeto. Por padrão os novos projetos utilizam ISC, que é uma licença de software livre.
+10. Is this ok?
+> Confirmação dos dados, ´ENTER´ para finalizar (´yes´), digite ´no´ caso não.
+
 ## Pacotes
 
 Agora que temos nossa pasta pronta e o `npm` iniciado, vamos instalar alguns pacotes nos ajudar a utilizar o NodeJS:
