@@ -2,6 +2,8 @@ Primeiramente é necessário [instalar o NodeJS e NPM](https://nodejs.org/en/)
 
 ## Criando primeiros arquivos
 
+Para inicio, vamos criar a pasta e inicializar o `npm` onde vamos trabalhar no nosso projeto.
+
 1. Cria pasta do projeto (Ex.: simpleNodeProject)
 2. Entra na pasta criada
 3. Cria arquivo `index.js` dentro da pasta
@@ -25,7 +27,7 @@ Primeiramente é necessário [instalar o NodeJS e NPM](https://nodejs.org/en/)
 
 ## Pacotes
 
-Instalar alguns pacotes que irão facilitar nossa vida na hora de utilizar o NodeJS:
+Agora que temos nossa pasta pronta e o `npm` iniciado, vamos instalar alguns pacotes nos ajudar a utilizar o NodeJS:
 
 1. Instala os pacotes express, morgan e consign para a aplicação.
 2. Instala o pacote Nodemon pra usarmos no desenvolvimento.
@@ -36,17 +38,21 @@ Instalar alguns pacotes que irão facilitar nossa vida na hora de utilizar o Nod
 > npm i nodemon --save-dev
 > ```
 
-### Express
-Express vai ser nosso framework web, ele não é obrigatório pra se criar uma aplicação web com NodeJS mas ele facilita esse trabalho.
+### [Express](http://expressjs.com/pt-br/)
 
-### Morgan
-Morgan é um pacote que vai cuidar dos nossos logs na aplicação, também não é obrigatório.
+Para aplicativos da web o Express é um framework para aplicativo da web do Node.js mínimo e flexível que fornece um conjunto robusto de recursos para aplicativos web e móvel. E para APIS, o Express, com uma miríade de métodos utilitários HTTP e middleware a seu dispor, criar uma API robusta é rápido e fácil.
+
+Não é obrigatório, mas facilita muito a vida de quem vai programar utilizando NodeJS.
+
+### [Morgan](https://github.com/expressjs/morgan)
+
+Morgan é um [middleware](https://udgwebdev.com/entendendo-como-funciona-os-middlewares-do-express/) para NodeJS responsável por gerar logs de requisição (HTTP request), também não é obrigatório.
 
 ### Nodemon
-Nodemon é o que vai nos poupar tempo de verdade aqui. Pra cada alteração que fizermos no nosso código precisariamos reiniciar nosso servidor, o Nodemon faz isso de forma automática pra gente.
+O Nodemon é um utilitário que acompanha e identifica alterações feitas no código fonte do seu projeto, e reinicia automaticamente o servidor, é muito útil para quando estamos utilizando o servidor para desenvolver, vai nos poupar tempo de ficar reiniciando o servidor toda vez que fizer uma alteração e precise testar.
 
 ### Consign
-Consign é módulo, um autoload, que vai nos ajudar na hora de adicionar novas rotas a nossa aplicação.
+O Consign facilita o desenvolvimento de aplicativos com separação lógica de arquivos e carregamento automático de scripts. Ele pode ser usado para autoload de modelos, rotas, esquemas, configurações, controladores, mapas de objetos, entre muitas outras funções.
 
 ## Exemplo de Hello World!
 
@@ -70,7 +76,7 @@ var port = process.env.PORT || 3000;
 //acessar a rota '/' ou seja 'http://localhost:3000/', ele vai receber como 
 //resposta o nosso 'hello world'.
 app.get('/', function (request, response) {
-    response.send('hello world!');
+    response.send('Hello World!');
 });
 
 //Dizemos ao nosso servidor pra escutar na porta 3000 com o app.listen
@@ -127,11 +133,6 @@ app.listen(port, function () {
 module.exports = app;
 ```
 
-### index.js
-```javascript
-var express = require('./bootstrap/app');
-```
-
 ### routes/index.js
 ```javascript
 module.exports = function (app) {
@@ -140,9 +141,12 @@ module.exports = function (app) {
    });
 }
 ```
+Aqui criamos nossa rota e exportamos uma função que recebe como parâmetro `app` que deve ser nossa instancia do Express, no arquivo ´bootstrap/app.js´
 
-Aqui criamos nossa rota e exportamos uma função que recebe como parâmetro app que deve ser nossa instancia do Express, no arquivo ´bootstrap/app.js´
-
+### index.js
+```javascript
+var express = require('./bootstrap/app');
+```
 Agora nosso arquivo `index.js` (da pasta principal) fica responsável apenas por iniciar nosso servidor e a configuração fica lá no `bootstrap/app.js`.
 
 Mas já que nosso arquivo `index.js` (da pasta principal) é responsável por subir nosso servidor vamos renomeá-lo para `server.js`, agora pra subir deveríamos rodar `node server.js`, mas por termos renomeado para o arquivo para `server.js`, agora podemos executar somente `npm start` no terminal, esse comando quando não é declarado no seu `package.json` ele roda `node server.js` por padrão.
@@ -190,7 +194,7 @@ Pra começarmos a desenvolver podemos apenas rodar:
 
 ## Configurando Logs
 
-Para isso vamos usar o Morgan que instalamos anteriormente. Vamos configurar nosso pacote pra logs, e ele é bem simples, ele funciona como um middleware para o `express`, então pra deixarmos ele funcionando vamos alterar nosso arquivo `bootstrap/app.js`, adicionando o seguinte (linhas com comentários do lado):
+Para isso vamos usar o Morgan que instalamos anteriormente. Vamos configurar nosso pacote para logs, e ele é bem simples, ele funciona como um middleware para o `express`, então pra deixarmos ele funcionando vamos alterar nosso arquivo `bootstrap/app.js`, adicionando o seguinte (linhas com comentários do lado):
 
 ### bootstrap/app.js
 ```javascript
@@ -235,7 +239,9 @@ app.listen(port, function () {
 });
 ```
 
-Explicando rapidinho, invocamos o Consign e dizemos pra ele carregar todas as funções que são exportadas dentro de routes, passando o app como parâmetro, assim, não precisaremos ficar carregando cada rota nova aqui.
+Basicamente, invocamos o Consign e dizemos pra ele carregar todas as funções estão dentro da pasta `routes`, passando o `app` como parâmetro, assim não é necessário ficar carregando todos os arquivos de rotas manualmente no arquivo `bootstrap/app.js`.
+
+O Consign pode ser utilizado também para fazer o autoloads de outras configurações, controladores, etc.
 
 
 
