@@ -186,19 +186,20 @@ module.exports = app;
 
 ## Configurando Rotas
 
-Lembra do nosso arquivo de rotas criado anteriormente `routes/index.js`? Vamos configurá-lo para que funcione. Agora que vamos usar o Consign. No arquivo ´bootsrap/app.js´, adiocione os trechos de código:
+Lembra do nosso arquivo de rotas criado anteriormente `routes/index.js`? Vamos configurá-lo para que funcione. Agora que vamos usar o Consign. No arquivo ´bootsrap/app.js´, adiocione os trechos de código (os que possuem comentário):
 
 ### app.js
 ```javascript
 var logger = require('morgan');
 var express = require('express');
-var consign = require('consign');
+var consign = require('consign'); // Primeiro chamamos o módulo
 
 var app = express();
 
 app.use(logger('dev'));
 
-consign().include('routes').into(app);
+//Antes de exportarmos o app configuramos o consign
+consign().include('routes').into(app); 
 
 module.exports = app;
 
