@@ -181,6 +181,13 @@ Ao fim seu arquivo `package.json` deve estar algo parecido com isso na parte de 
 > }
 > ```
 
+Pra começarmos a desenvolver podemos apenas rodar:
+
+> NodeJS
+> ```cmd
+> npm run dev
+> ```
+
 ## Configurando Logs
 
 Para isso vamos usar o Morgan que instalamos anteriormente. Vamos configurar nosso pacote pra logs, e ele é bem simples, ele funciona como um middleware para o `express`, então pra deixarmos ele funcionando vamos alterar nosso arquivo `bootstrap/app.js`, adicionando o seguinte (linhas com comentários do lado):
