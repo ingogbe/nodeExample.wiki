@@ -130,9 +130,6 @@ module.exports = app;
 ### index.js
 ```javascript
 var express = require('./bootstrap/app');
-var app = express();
-
-module.exports = app;
 ```
 
 ### routes/index.js
