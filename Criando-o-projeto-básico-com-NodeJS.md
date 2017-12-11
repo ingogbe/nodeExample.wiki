@@ -2,7 +2,7 @@ Primeiramente é necessário [instalar o NodeJS e NPM](https://nodejs.org/en/)
 
 ## Criando primeiros arquivos
 
-1. Cria pasta do projeto
+1. Cria pasta do projeto (Ex.: simpleNodeProject)
 2. Entra na pasta criada
 3. Cria arquivo `index.js` dentro da pasta
 4. Cria o arquivo `package.json` sem perguntas
