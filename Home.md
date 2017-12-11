@@ -46,12 +46,19 @@ Coloque esse trecho de código no arquivo criado anteriormente `index.js`
 ```javascript
 //Importamos o módulo express
 var express = require('express'); 
-//Invocamos a função express e passamos ela pra variável app. A partir de agora app vai ser um objeto com todos os métodos públicos de express.
+
+//Invocamos a função express e passamos ela pra variável app.
+//A partir de agora app vai ser um objeto com todos os métodos
+//públicos de express.
 var app = express(); 
-//Dizemos que a variável port precisa receber o valor de 'process.env.PORT' ou, se esse valor não existir é igual a '3000'
+
+//Dizemos que a variável port precisa receber o valor de 'process.env.PORT'
+//ou, se esse valor não existir é igual a '3000'
 var port = process.env.PORT || 3000;
 
-//Configuramos nossa primeira rota app.get. Definimos que quando o usuário acessar a rota '/' ou seja 'http://localhost:3000/', ele vai receber como resposta o nosso 'hello world'.
+//Configuramos nossa primeira rota app.get. Definimos que quando o usuário 
+//acessar a rota '/' ou seja 'http://localhost:3000/', ele vai receber como 
+//resposta o nosso 'hello world'.
 app.get('/', function (request, response) {
     response.send('hello world!');
 });
