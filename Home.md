@@ -6,15 +6,16 @@ Fazer introdução aqui!!!
 
 1. Cria pasta do projeto
 2. Entra na pasta criada
-3. Cria arquivo index.js dentro da pasta
-4. Cria o arquivo package.json sem perguntas
+3. Cria arquivo `index.js` dentro da pasta
+4. Cria o arquivo `package.json` sem perguntas
 
-```cmd
-mkdir simpleNodeProject
-cd simpleNodeProject
-type nul > index.js
-npm init -y
-```
+> Windows
+> ```cmd
+> mkdir simpleNodeProject
+> cd simpleNodeProject
+> type nul > index.js
+> npm init -y
+> ```
 
 ## Pacotes
 Instalar alguns pacotes que irão facilitar nossa vida na hora de utilizar o NodeJS:
@@ -73,4 +74,57 @@ E para executar/rodar nosso servidor, basta executar o comando abaixo no termina
 
 ```cmd
 node index.js
+```
+
+## Organizando o projeto
+
+1. Criar pasta `bootstrap` dentro da pasta do projeto
+2. Criar arquivo app.js dentro da basta `bootstrap`
+
+> Windows
+> ```cmd
+> mkdir bootstrap
+> cd bootstrap
+> type nul > app.js
+> ```
+
+Em seguida modificar nosso novo arquivo `app.js` e nosso antigo arquivo `index.js`
+
+### app.js
+```javascript
+var express = require('express');
+var app = express();
+
+var port = process.env.PORT || 3000;
+
+app.get('/', function (request, response) {
+    response.send('hello world!');
+});
+
+app.listen(port, function () {
+    console.log('Servidor rodando em http://localhost:%s', port);
+});
+
+module.exports = app;
+```
+
+### index.js
+```javascript
+var express = require('./bootstrap/app');
+var app = express();
+
+module.exports = app;
+```
+
+Agora nosso arquivo `index.js` fica responsável apenas por iniciar nosso servidor e a configuração fica lá no `bootstrap/app.js`.
+
+Mas já que nosso arquivo `index.js` é responsável por subir nosso servidor vamos renomeá-lo para `server.js`, agora pra subir deveríamos rodar `node server.js`, mas por termos renomeado para o arquivo para `server.js`, agora podemos executar somente `npm start` no terminal, esse comando quando não é declarado no seu `package.json` ele roda `node server.js` por padrão.
+
+> Windows
+> ```cmd
+> ren index.js server.js
+> ```
+
+```cmd
+npm start
 ```
