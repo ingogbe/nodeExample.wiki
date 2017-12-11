@@ -1,5 +1,13 @@
 Primeiramente é necessário [instalar o NodeJS e NPM](https://nodejs.org/en/)
 
+Cheque se você já não possui `node` e `npm` instalados. Execute os seguintes trechos de código no seu terminal:
+
+> NodeJS
+> ```cmd
+> node -v
+> npm -v
+> ```
+
 ## Criando primeiros arquivos
 
 Para inicio, vamos criar a pasta e inicializar o `npm` onde vamos trabalhar no nosso projeto.
