@@ -1,5 +1,3 @@
-# Criando o projeto básico com NodeJS
-
 Primeiramente é necessário [instalar o NodeJS e NPM](https://nodejs.org/en/)
 
 ## Criando primeiros arquivos
