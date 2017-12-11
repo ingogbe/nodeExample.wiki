@@ -1,6 +1,6 @@
 # Criando o projeto básico com NodeJS
 
-Fazer introdução aqui!!!
+Primeiramente é necessário [instalar o NodeJS e NPM](https://nodejs.org/en/)
 
 ## Criando primeiros arquivos
 
@@ -17,7 +17,16 @@ Fazer introdução aqui!!!
 > npm init -y
 > ```
 
+> Linux
+> ```cmd
+> mkdir simpleNodeProject
+> cd simpleNodeProject
+> touch index.js
+> npm init -y
+> ```
+
 ## Pacotes
+
 Instalar alguns pacotes que irão facilitar nossa vida na hora de utilizar o NodeJS:
 
 1. Instala os pacotes express, morgan e consign para a aplicação.
@@ -45,6 +54,7 @@ Consign é módulo, um autoload, que vai nos ajudar na hora de adicionar novas r
 
 Coloque esse trecho de código no arquivo criado anteriormente `index.js`
 
+### index.js
 ```javascript
 //Importamos o módulo express
 var express = require('express'); 
@@ -95,6 +105,14 @@ E para executar/rodar nosso servidor, basta executar o comando abaixo no termina
 > type nul > index.js
 > ```
 
+> Linux
+> ```cmd
+> mkdir bootstrap
+> mkdir routes
+> touch bootstrap/app.js
+> touch routes/index.js
+> ```
+
 Em seguida modificar nossos novos arquivos `bootstrap/app.js` e `routes/index.js`. E nosso arquivo `index.js que está na pasta principal`
 
 ### bootstrap/app.js
@@ -139,6 +157,11 @@ Mas já que nosso arquivo `index.js` (da pasta principal) é responsável por su
 > ren index.js server.js
 > ```
 
+> Linux
+> ```cmd
+> mv index.js server.js
+> ```
+
 > NodeJS
 > ```cmd
 > npm start
@@ -167,7 +190,7 @@ Ao fim seu arquivo `package.json` deve estar algo parecido com isso na parte de 
 
 Para isso vamos usar o Morgan que instalamos anteriormente. Vamos configurar nosso pacote pra logs, e ele é bem simples, ele funciona como um middleware para o `express`, então pra deixarmos ele funcionando vamos alterar nosso arquivo `bootstrap/app.js`, adicionando o seguinte (linhas com comentários do lado):
 
-### app.js
+### bootstrap/app.js
 ```javascript
 var logger = require('morgan') // Primeiro chamamos o pacote
 var express = require('express');
@@ -188,7 +211,7 @@ module.exports = app;
 
 Lembra do nosso arquivo de rotas criado anteriormente `routes/index.js`? Vamos configurá-lo para que funcione. Agora que vamos usar o Consign. No arquivo ´bootsrap/app.js´, adiocione os trechos de código (os que possuem comentário):
 
-### app.js
+### bootstrap/app.js
 ```javascript
 var logger = require('morgan');
 var express = require('express');
@@ -199,14 +222,14 @@ var app = express();
 app.use(logger('dev'));
 
 //Antes de exportarmos o app configuramos o consign
-consign().include('routes').into(app); 
+consign().include('routes').into(app);
 
 module.exports = app;
 
 var port = process.env.PORT || 3000;
 
 app.listen(port, function () {
-	console.log('Servidor rodando em http://localhost:%s', port);
+    console.log('Servidor rodando em http://localhost:%s', port);
 });
 ```
 
