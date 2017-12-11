@@ -112,7 +112,7 @@ var port = process.env.PORT || 3000;
 
 //Configuramos nossa primeira rota app.get. Definimos que quando o usuário 
 //acessar a rota '/' ou seja 'http://localhost:3000/', ele vai receber como 
-//resposta o nosso 'hello world'.
+//resposta o nosso 'Hello World!'.
 app.get('/', function (request, response) {
     response.send('Hello World!');
 });
@@ -175,7 +175,7 @@ module.exports = app;
 ```javascript
 module.exports = function (app) {
    app.get('/', function (request, response) {
-      response.send('hello world');
+      response.send('Hello World!');
    });
 }
 ```
