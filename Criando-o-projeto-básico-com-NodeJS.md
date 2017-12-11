@@ -48,10 +48,10 @@ Não é obrigatório, mas facilita muito a vida de quem vai programar utilizando
 
 Morgan é um [middleware](https://udgwebdev.com/entendendo-como-funciona-os-middlewares-do-express/) para NodeJS responsável por gerar logs de requisição (HTTP request), também não é obrigatório.
 
-### Nodemon
+### [Nodemon](https://nodemon.io/)
 O Nodemon é um utilitário que acompanha e identifica alterações feitas no código fonte do seu projeto, e reinicia automaticamente o servidor, é muito útil para quando estamos utilizando o servidor para desenvolver, vai nos poupar tempo de ficar reiniciando o servidor toda vez que fizer uma alteração e precise testar.
 
-### Consign
+### [Consign](https://www.npmjs.com/package/consign)
 O Consign facilita o desenvolvimento de aplicativos com separação lógica de arquivos e carregamento automático de scripts. Ele pode ser usado para autoload de modelos, rotas, esquemas, configurações, controladores, mapas de objetos, entre muitas outras funções.
 
 ## Exemplo de Hello World!
