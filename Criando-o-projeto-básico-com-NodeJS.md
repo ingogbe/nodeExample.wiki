@@ -204,6 +204,13 @@ Mas já que nosso arquivo `index.js` (da pasta principal) é responsável por su
 > npm start
 > ```
 
+Apesar de funcionar sem precisar realizar essa alteração, é uma boa trocar o nome do `main` no arquivo `package.json` de `index.js` para `server.js`
+
+> NodeJS
+> ```javascript
+> "main": "server.js",
+> ```
+
 ## Criando scripts
 
 Quando alterarmos nosso código teríamos que reiniciar nosso servidor toda vez, e foi pra evitar isso que instalamos o Nodemon, vamos criar um script para facilitar a inicialização dele. Dentro do arquivo `package.json`, na parte de scripts, adicione a linha de código:
