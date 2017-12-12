@@ -78,20 +78,20 @@ Agora que temos nossa pasta pronta e o `npm` iniciado, vamos instalar alguns pac
 > npm i nodemon --save-dev
 > ```
 
-### [Express](http://expressjs.com/pt-br/)
+### [Express](http://expressjs.com/pt-br/) [GitHub](https://github.com/expressjs)
 
 Para aplicativos da web o Express é um framework para aplicativo da web do Node.js mínimo e flexível que fornece um conjunto robusto de recursos para aplicativos web e móvel. E para APIS, o Express, com uma miríade de métodos utilitários HTTP e middleware a seu dispor, criar uma API robusta é rápido e fácil.
 
 Não é obrigatório, mas facilita muito a vida de quem vai programar utilizando NodeJS.
 
-### [Morgan](https://github.com/expressjs/morgan)
+### [Morgan](https://www.npmjs.com/package/morgan) [GitHub](https://github.com/expressjs/morgan)
 
 Morgan é um [middleware](https://udgwebdev.com/entendendo-como-funciona-os-middlewares-do-express/) para NodeJS responsável por gerar logs de requisição (HTTP request), também não é obrigatório.
 
-### [Nodemon](https://nodemon.io/)
+### [Nodemon](https://nodemon.io/) [GitHub](https://github.com/remy/nodemon)
 O Nodemon é um utilitário que acompanha e identifica alterações feitas no código fonte do seu projeto, e reinicia automaticamente o servidor, é muito útil para quando estamos utilizando o servidor para desenvolver, vai nos poupar tempo de ficar reiniciando o servidor toda vez que fizer uma alteração e precise testar.
 
-### [Consign](https://www.npmjs.com/package/consign)
+### [Consign](https://www.npmjs.com/package/consign) [GitHub](https://github.com/jarradseers/consign)
 O Consign facilita o desenvolvimento de aplicativos com separação lógica de arquivos e carregamento automático de scripts. Ele pode ser usado para autoload de modelos, rotas, esquemas, configurações, controladores, mapas de objetos, entre muitas outras funções.
 
 ## Exemplo de Hello World!
@@ -259,6 +259,10 @@ app.listen(port, function () {
 
 module.exports = app;
 ```
+
+Basicamente ele irá imprimir uma mensagem no console (terminal) onde está rodando o servidor de acordo com as configurações passadas, no caso como estamos usando `app.use(logger('dev'))`, ele vai imprimir as requisições feitas, etc. Por exemplo, quando acessamos o diretório raiz onde ele nós mostra o `Hello World!`, no console aparece algo assim: `GET / 304 2.445 ms - -`, que seria `:method :url :status :response-time ms - :res[content-length]`
+
+É possível ver outras configurações de uso no [github do Morgan](https://github.com/expressjs/morgan).
 
 ## Configurando Rotas
 
